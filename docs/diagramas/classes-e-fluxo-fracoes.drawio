@@ -1,0 +1,190 @@
+<mxfile host="app.diagrams.net" agent="stem-calc-docs" version="24.7.17">
+  <diagram id="classes-e-fluxo-fracoes" name="Classes e Fluxo - Modulo Fracoes">
+    <mxGraphModel dx="1654" dy="1169" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Titulo -->
+        <mxCell id="title" value="stem-calc — Diagrama UML de Classes, Contratos e Invariantes" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="127" y="173" width="820" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Cores por camada: Azul = Inbound Adapter | Roxo = Outbound Adapter | Amarelo = Core/Ports | Verde = Application &amp; Domain" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#4B5563;" vertex="1" parent="1">
+          <mxGeometry x="127" y="206" width="920" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- CLI (Inbound) -->
+        <mxCell id="cls-cli" value="&lt;b&gt;cli (adapters.inbound.cli)&lt;/b&gt;&lt;hr&gt;_FRACTION_OPERATIONS: dict[str, Callable]&lt;hr&gt;+ build_parser() -&amp;gt; ArgumentParser&lt;br&gt;+ main(argv: Sequence[str] | None) -&amp;gt; int&lt;br&gt;- _handle_fractions(args: Namespace) -&amp;gt; int&lt;br&gt;- _register_math_commands(subparsers)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#EFF6FF;strokeColor=#2563EB;fontColor=#1E3A8A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="127" y="253" width="320" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- ConsolePresenter (Outbound) -->
+        <mxCell id="cls-console" value="&lt;b&gt;ConsolePresenter&lt;/b&gt;&lt;br&gt;&lt;i&gt;adapters.outbound.console_presenter&lt;/i&gt;&lt;hr&gt;+ present(calculation: CalculationResult[object]) -&amp;gt; str&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Imprime &quot;{expression} = {value}&quot; no stdout&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#F5F3FF;strokeColor=#7C3AED;fontColor=#4C1D95;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="127" y="453" width="320" height="125" as="geometry" />
+        </mxCell>
+
+        <!-- ResultPresenter (Core Port) -->
+        <mxCell id="cls-port" value="&lt;i&gt;&amp;lt;&amp;lt;Protocol&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;ResultPresenter&lt;/b&gt;&lt;br&gt;&lt;i&gt;core.ports.presenter&lt;/i&gt;&lt;hr&gt;+ present(calculation: CalculationResult[object]) -&amp;gt; str" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="127" y="643" width="320" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- CalculationResult (Core) -->
+        <mxCell id="cls-result" value="&lt;i&gt;&amp;lt;&amp;lt;dataclass(frozen=True, slots=True)&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;CalculationResult[T]&lt;/b&gt;&lt;br&gt;&lt;i&gt;core.results&lt;/i&gt;&lt;hr&gt;+ operation: str&lt;br&gt;+ operands: tuple[object, ...]&lt;br&gt;+ value: T&lt;br&gt;+ expression: str | None = None" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="127" y="808" width="320" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- ExecuteFractionCalculation (Application) -->
+        <mxCell id="cls-usecase" value="&lt;i&gt;&amp;lt;&amp;lt;Use Case&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;ExecuteFractionCalculation&lt;/b&gt;&lt;br&gt;&lt;i&gt;fractions.application.use_cases&lt;/i&gt;&lt;hr&gt;- _presenter: ResultPresenter | None&lt;hr&gt;+ __init__(presenter: ResultPresenter | None = None)&lt;br&gt;+ execute(operation: FractionOperation,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;fractions: tuple[Fraction, ...],&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;operation_name: str | None = None)&lt;br&gt;&amp;nbsp;&amp;nbsp;-&amp;gt; CalculationResult[Fraction]" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#064E3B;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="527" y="253" width="400" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- Fraction (Domain) -->
+        <mxCell id="cls-fraction" value="&lt;i&gt;&amp;lt;&amp;lt;Value Object Imutável (__slots__)&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;Fraction&lt;/b&gt;&lt;br&gt;&lt;i&gt;fractions.domain.fraction&lt;/i&gt;&lt;hr&gt;- _numerator: int&lt;br&gt;- _denominator: int&lt;hr&gt;+ __init__(numerator: int, denominator: int = 1)&lt;br&gt;+ &lt;u&gt;from_str(raw: str) -&amp;gt; Fraction&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;from_decimal(value) -&amp;gt; Fraction&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;from_repeating_decimal(raw: str) -&amp;gt; Fraction&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;from_percentage(value) -&amp;gt; Fraction&lt;/u&gt;&lt;br&gt;+ numerator / denominator  &lt;i&gt;(properties)&lt;/i&gt;&lt;br&gt;+ reciprocal() -&amp;gt; Fraction | to_float() -&amp;gt; float&lt;br&gt;+ is_terminating_decimal() -&amp;gt; bool&lt;br&gt;+ to_decimal() -&amp;gt; Decimal&lt;br&gt;+ to_repeating_decimal() -&amp;gt; str&lt;br&gt;+ to_percentage(decimal_places: int | None) -&amp;gt; str&lt;br&gt;+ __eq__, __hash__, __str__, __repr__&lt;br&gt;- &lt;u&gt;_validate_int()&lt;/u&gt; | &lt;u&gt;_factor_2_and_5()&lt;/u&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#ECFDF5;strokeColor=#047857;fontColor=#064E3B;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="527" y="491" width="330" height="350" as="geometry" />
+        </mxCell>
+
+        <!-- IntegerMath (Area Utility) -->
+        <mxCell id="cls-intmath" value="&lt;i&gt;&amp;lt;&amp;lt;Utility&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;IntegerMath&lt;/b&gt;&lt;br&gt;&lt;i&gt;mathematics.arithmetic.integer_math&lt;/i&gt;&lt;hr&gt;+ &lt;u&gt;gcd(a: int, b: int) -&amp;gt; int&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;lcm(a: int, b: int) -&amp;gt; int&lt;/u&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#ECFDF5;strokeColor=#047857;fontColor=#064E3B;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="527" y="886" width="330" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- FractionOperation (ABC) -->
+        <mxCell id="cls-op-abc" value="&lt;i&gt;&amp;lt;&amp;lt;ABC / Strategy&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;FractionOperation&lt;/b&gt;&lt;br&gt;&lt;i&gt;fractions.domain.operations&lt;/i&gt;&lt;hr&gt;+ name: ClassVar[str]&lt;br&gt;+ symbol: ClassVar[str]&lt;hr&gt;+ &lt;i&gt;apply(left: Fraction, right: Fraction) -&amp;gt; Fraction&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#ECFDF5;strokeColor=#047857;fontColor=#064E3B;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1027" y="253" width="340" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- _CommonDenominatorOperation -->
+        <mxCell id="cls-op-common" value="&lt;i&gt;&amp;lt;&amp;lt;Abstract Base&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;_CommonDenominatorOperation&lt;/b&gt;&lt;hr&gt;# &lt;u&gt;_align_numerators(left: Fraction, right: Fraction)&lt;/u&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;-&amp;gt; tuple[int, int, int]" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#ECFDF5;strokeColor=#047857;fontColor=#064E3B;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="932" y="463" width="305" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- AddOperation -->
+        <mxCell id="cls-add" value="&lt;b&gt;AddOperation&lt;/b&gt;&lt;hr&gt;name = &quot;soma&quot;&lt;br&gt;symbol = &quot;+&quot;&lt;hr&gt;+ apply(left, right) -&amp;gt; Fraction" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#FFFFFF;strokeColor=#047857;fontColor=#064E3B;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="912" y="643" width="165" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- SubtractOperation -->
+        <mxCell id="cls-sub" value="&lt;b&gt;SubtractOperation&lt;/b&gt;&lt;hr&gt;name = &quot;subtração&quot;&lt;br&gt;symbol = &quot;-&quot;&lt;hr&gt;+ apply(left, right) -&amp;gt; Fraction" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#FFFFFF;strokeColor=#047857;fontColor=#064E3B;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1092" y="643" width="165" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- MultiplyOperation -->
+        <mxCell id="cls-mul" value="&lt;b&gt;MultiplyOperation&lt;/b&gt;&lt;hr&gt;name = &quot;multiplicação&quot;&lt;br&gt;symbol = &quot;*&quot;&lt;hr&gt;+ apply(left, right) -&amp;gt; Fraction" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#FFFFFF;strokeColor=#047857;fontColor=#064E3B;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1297" y="463" width="210" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- DivideOperation -->
+        <mxCell id="cls-div" value="&lt;b&gt;DivideOperation&lt;/b&gt;&lt;hr&gt;name = &quot;divisão&quot;&lt;br&gt;symbol = &quot;/&quot;&lt;hr&gt;+ apply(left, right) -&amp;gt; Fraction&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Usa right.reciprocal()&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fillColor=#FFFFFF;strokeColor=#047857;fontColor=#064E3B;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1297" y="643" width="210" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- Notas de Invariantes -->
+        <mxCell id="note-inv" value="&lt;b&gt;Invariantes e Regras de Negócio&lt;/b&gt;&lt;br&gt;1. &lt;b&gt;Imutabilidade:&lt;/b&gt; Fraction bloqueia __setattr__/__delattr__; CalculationResult usa frozen=True.&lt;br&gt;2. &lt;b&gt;Normalização:&lt;/b&gt; denominador &amp;gt; 0 (sinal no numerador) e fração sempre reduzida via IntegerMath.gcd().&lt;br&gt;3. &lt;b&gt;Decimal exato:&lt;/b&gt; existe sse o denominador reduzido só tiver fatores 2 e 5; to_decimal() é exato sem limite de precisão.&lt;br&gt;4. &lt;b&gt;Dízima e % (ida e volta):&lt;/b&gt; geratriz canônica (0.(9)=1) e porcentagem exata (33.(3)%) ou arredondada half-up.&lt;br&gt;5. &lt;b&gt;Erros de domínio:&lt;/b&gt; bool rejeitado (TypeError); denominador 0 ou dízima em to_decimal() -&amp;gt; ValueError; inverso de 0 -&amp;gt; ZeroDivisionError." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;align=left;verticalAlign=top;spacing=10;fillColor=#FFFBEB;strokeColor=#D97706;fontColor=#78350F;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="912" y="808" width="595" height="188" as="geometry" />
+        </mxCell>
+
+        <!-- Relacionamentos UML -->
+        <!-- CLI -> UseCase -->
+        <mxCell id="rel-cli-uc" value="instancia e executa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=1.5;fontSize=10;fontColor=#1E3A8A;endArrow=open;endFill=0;" edge="1" parent="1" source="cls-cli" target="cls-usecase">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- CLI -> ConsolePresenter -->
+        <mxCell id="rel-cli-console" value="cria" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=1.5;fontSize=10;fontColor=#1E3A8A;endArrow=open;endFill=0;" edge="1" parent="1" source="cls-cli" target="cls-console">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- ConsolePresenter ..|> ResultPresenter -->
+        <mxCell id="rel-console-port" value="implementa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#7C3AED;strokeWidth=1.5;fontSize=10;fontColor=#5B21B6;endArrow=block;endFill=0;" edge="1" parent="1" source="cls-console" target="cls-port">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- ResultPresenter ..> CalculationResult -->
+        <mxCell id="rel-port-res" value="recebe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#D97706;strokeWidth=1.5;fontSize=10;fontColor=#92400E;endArrow=open;endFill=0;" edge="1" parent="1" source="cls-port" target="cls-result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- UseCase agrega ResultPresenter -->
+        <mxCell id="rel-uc-port" value="_presenter (0..1)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=1.5;fontSize=10;fontColor=#92400E;startArrow=diamondThin;startFill=0;endArrow=open;endFill=0;" edge="1" parent="1" source="cls-usecase" target="cls-port">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="487" y="398" />
+              <mxPoint x="487" y="698" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- UseCase ..> CalculationResult -->
+        <mxCell id="rel-uc-res" value="cria" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#D97706;strokeWidth=1.5;fontSize=10;fontColor=#92400E;endArrow=open;endFill=0;" edge="1" parent="1" source="cls-usecase" target="cls-result">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="502" y="423" />
+              <mxPoint x="502" y="883" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- UseCase ..> FractionOperation -->
+        <mxCell id="rel-uc-op" value="apply()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=1.5;fontSize=10;fontColor=#064E3B;endArrow=open;endFill=0;" edge="1" parent="1" source="cls-usecase" target="cls-op-abc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- UseCase ..> Fraction -->
+        <mxCell id="rel-uc-frac" value="valida e reduz" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=1.5;fontSize=10;fontColor=#064E3B;endArrow=open;endFill=0;" edge="1" parent="1" source="cls-usecase" target="cls-fraction">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Fraction ..> IntegerMath -->
+        <mxCell id="rel-frac-int" value="usa gcd()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#047857;strokeWidth=1.5;fontSize=10;fontColor=#064E3B;endArrow=open;endFill=0;" edge="1" parent="1" source="cls-fraction" target="cls-intmath">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- _CommonDenominatorOperation herda FractionOperation -->
+        <mxCell id="rel-common-abc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.5;endArrow=block;endFill=0;" edge="1" parent="1" source="cls-op-common" target="cls-op-abc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1085" y="428" />
+              <mxPoint x="1197" y="428" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- MultiplyOperation herda FractionOperation -->
+        <mxCell id="rel-mul-abc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.5;endArrow=block;endFill=0;" edge="1" parent="1" source="cls-mul" target="cls-op-abc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1402" y="428" />
+              <mxPoint x="1197" y="428" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- DivideOperation herda FractionOperation -->
+        <mxCell id="rel-div-abc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.5;endArrow=block;endFill=0;" edge="1" parent="1" source="cls-div" target="cls-op-abc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1527" y="700" />
+              <mxPoint x="1527" y="323" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- AddOperation herda _CommonDenominatorOperation -->
+        <mxCell id="rel-add-common" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.5;endArrow=block;endFill=0;" edge="1" parent="1" source="cls-add" target="cls-op-common">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="995" y="603" />
+              <mxPoint x="1085" y="603" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- SubtractOperation herda _CommonDenominatorOperation -->
+        <mxCell id="rel-sub-common" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.5;endArrow=block;endFill=0;" edge="1" parent="1" source="cls-sub" target="cls-op-common">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1175" y="603" />
+              <mxPoint x="1085" y="603" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- _CommonDenominatorOperation ..> IntegerMath -->
+        <mxCell id="rel-common-int" value="usa lcm()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#047857;strokeWidth=1.5;fontSize=10;fontColor=#064E3B;endArrow=open;endFill=0;" edge="1" parent="1" source="cls-op-common" target="cls-intmath">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="885" y="515" />
+              <mxPoint x="885" y="941" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

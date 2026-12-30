@@ -1,0 +1,196 @@
+<mxfile host="app.diagrams.net" agent="stem-calc-docs" version="24.7.17">
+  <diagram id="arquitetura-hexagonal" name="Arquitetura Hexagonal Hibrida">
+    <mxGraphModel dx="1654" dy="1169" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Titulo -->
+        <mxCell id="title" value="stem-calc — Arquitetura Hexagonal Híbrida (ADR-0001)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="162" y="152" width="760" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Portas e adaptadores compartilhados na raiz (core/ e adapters/) + tópicos enxutos por disciplina (domain/ e application/)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#4B5563;" vertex="1" parent="1">
+          <mxGeometry x="162" y="185" width="900" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- Atores Externos -->
+        <mxCell id="grp-actors" value="Atores Externos" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#F3F4F6;strokeColor=#6B7280;fontStyle=1;fontColor=#111827;startSize=28;" vertex="1" parent="1">
+          <mxGeometry x="162" y="227" width="210" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-cli" value="&lt;b&gt;Usuário Terminal&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;uv run stem-calc ...&lt;br&gt;python -m stem_calc ...&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;fontColor=#111827;" vertex="1" parent="grp-actors">
+          <mxGeometry x="20" y="48" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-lib" value="&lt;b&gt;Aplicação Python&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Uso como biblioteca&lt;br&gt;(import via fachada)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4B5563;fontColor=#111827;" vertex="1" parent="grp-actors">
+          <mxGeometry x="20" y="170" width="170" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- Driving Adapters (Inbound) -->
+        <mxCell id="grp-inbound" value="Driving Adapters — adapters/inbound/" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontStyle=1;fontColor=#1E3A8A;startSize=28;" vertex="1" parent="1">
+          <mxGeometry x="422" y="227" width="270" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-main" value="&lt;b&gt;__main__.py&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;raise SystemExit(main())&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;" vertex="1" parent="grp-inbound">
+          <mxGeometry x="20" y="42" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-cli" value="&lt;b&gt;cli.py (Composition Root)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;build_parser(), main(argv)&lt;br&gt;_handle_fractions(), _FRACTION_OPERATIONS&lt;br&gt;Traduz ValueError/ZeroDivisionError -&amp;gt; stderr (exit 1)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#1E3A8A;" vertex="1" parent="grp-inbound">
+          <mxGeometry x="20" y="108" width="230" height="86" as="geometry" />
+        </mxCell>
+
+        <!-- Driven Adapters (Outbound) -->
+        <mxCell id="grp-outbound" value="Driven Adapters — adapters/outbound/" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#F5F3FF;strokeColor=#7C3AED;fontStyle=1;fontColor=#4C1D95;startSize=28;" vertex="1" parent="1">
+          <mxGeometry x="422" y="467" width="270" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-console" value="&lt;b&gt;console_presenter.py&lt;/b&gt;&lt;br&gt;&lt;b&gt;ConsolePresenter&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;present(calculation) -&amp;gt; str&lt;br&gt;Formata e imprime no stdout&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;fontColor=#4C1D95;" vertex="1" parent="grp-outbound">
+          <mxGeometry x="20" y="45" width="230" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- Core Compartilhado -->
+        <mxCell id="grp-core" value="Núcleo Compartilhado — core/ (zero dependências externas)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#FEF3C7;strokeColor=#D97706;fontStyle=1;fontColor=#78350F;startSize=28;" vertex="1" parent="1">
+          <mxGeometry x="422" y="647" width="270" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-port" value="&lt;b&gt;ports/presenter.py&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;lt;&amp;lt;Protocol&amp;gt;&amp;gt;&lt;/i&gt; &lt;b&gt;ResultPresenter&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;present(CalculationResult[object]) -&amp;gt; str&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;fontColor=#78350F;" vertex="1" parent="grp-core">
+          <mxGeometry x="20" y="42" width="230" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-result" value="&lt;b&gt;results.py&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;lt;&amp;lt;dataclass frozen&amp;gt;&amp;gt;&lt;/i&gt; &lt;b&gt;CalculationResult[T]&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;operation, operands, value, expression&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;fontColor=#78350F;" vertex="1" parent="grp-core">
+          <mxGeometry x="20" y="128" width="230" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- Disciplina Mathematics -->
+        <mxCell id="grp-math" value="Disciplina: mathematics/arithmetic/" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#ECFDF5;strokeColor=#059669;fontStyle=1;fontColor=#064E3B;startSize=28;" vertex="1" parent="1">
+          <mxGeometry x="752" y="227" width="740" height="515" as="geometry" />
+        </mxCell>
+
+        <!-- Fachada do Topico -->
+        <mxCell id="mod-facade" value="&lt;b&gt;fractions/__init__.py — Fachada Pública&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Reexporta: Fraction, FractionOperation, Add/Subtract/Multiply/DivideOperation, ExecuteFractionCalculation&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#064E3B;" vertex="1" parent="grp-math">
+          <mxGeometry x="25" y="42" width="690" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Application Layer -->
+        <mxCell id="grp-app" value="Camada de Aplicação — fractions/application/" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#FFFFFF;strokeColor=#10B981;fontStyle=1;fontColor=#065F46;startSize=26;" vertex="1" parent="grp-math">
+          <mxGeometry x="25" y="118" width="690" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-usecase" value="&lt;b&gt;use_cases.py — ExecuteFractionCalculation&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;__init__(presenter: ResultPresenter | None = None)&lt;br&gt;execute(operation: FractionOperation, fractions: tuple[Fraction, ...], operation_name: str | None = None) -&amp;gt; CalculationResult[Fraction]&lt;br&gt;Valida &amp;gt;= 2 frações, reduz da esquerda para direita e notifica presenter opcional&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#10B981;fontColor=#064E3B;" vertex="1" parent="grp-app">
+          <mxGeometry x="20" y="36" width="650" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Domain Layer -->
+        <mxCell id="grp-domain" value="Camada de Domínio Puro — fractions/domain/ (sem I/O, sem application, sem adapters)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#FFFFFF;strokeColor=#047857;fontStyle=1;fontColor=#064E3B;startSize=26;" vertex="1" parent="grp-math">
+          <mxGeometry x="25" y="262" width="690" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-fraction" value="&lt;b&gt;fraction.py — Fraction&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Value Object imutável (__slots__), MDC&lt;br&gt;from_str(), reciprocal(), to_float()&lt;br&gt;Decimal exato, dízima periódica e %&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#047857;fontColor=#064E3B;" vertex="1" parent="grp-domain">
+          <mxGeometry x="20" y="38" width="280" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-ops" value="&lt;b&gt;operations.py — Operações Binárias&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;FractionOperation (ABC)&lt;br&gt;_CommonDenominatorOperation (usa MMC)&lt;br&gt;AddOperation (+) | SubtractOperation (-)&lt;br&gt;MultiplyOperation (*) | DivideOperation (/)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#047857;fontColor=#064E3B;" vertex="1" parent="grp-domain">
+          <mxGeometry x="330" y="38" width="340" height="94" as="geometry" />
+        </mxCell>
+
+        <!-- Utilitario da Area -->
+        <mxCell id="mod-intmath" value="&lt;b&gt;integer_math.py — IntegerMath (Utilitário Puro da Área arithmetic)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;gcd(a, b): algoritmo de Euclides  |  lcm(a, b): MMC com atalho para coprimos&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#047857;fontColor=#064E3B;" vertex="1" parent="grp-math">
+          <mxGeometry x="25" y="432" width="690" height="62" as="geometry" />
+        </mxCell>
+
+        <!-- Disciplinas Futuras -->
+        <mxCell id="grp-future" value="Disciplinas Reservadas para Expansão (ADR-0001)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;dashed=1;fillColor=#F9FAFB;strokeColor=#9CA3AF;fontStyle=1;fontColor=#4B5563;startSize=26;" vertex="1" parent="1">
+          <mxGeometry x="752" y="767" width="740" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="fut-phys" value="&lt;b&gt;physics/&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Física&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#FFFFFF;strokeColor=#9CA3AF;fontColor=#4B5563;" vertex="1" parent="grp-future">
+          <mxGeometry x="25" y="36" width="210" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="fut-chem" value="&lt;b&gt;chemistry/&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Química&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#FFFFFF;strokeColor=#9CA3AF;fontColor=#4B5563;" vertex="1" parent="grp-future">
+          <mxGeometry x="265" y="36" width="210" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="fut-cs" value="&lt;b&gt;computer_science/&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Ciência da Computação&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#FFFFFF;strokeColor=#9CA3AF;fontColor=#4B5563;" vertex="1" parent="grp-future">
+          <mxGeometry x="505" y="36" width="210" height="46" as="geometry" />
+        </mxCell>
+
+        <!-- Guardrails / Testes de Arquitetura -->
+        <mxCell id="grp-guardrails" value="Guardrails Automatizados — tests/architecture/test_hexagonal_boundaries.py (validação via AST)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#FEF2F2;strokeColor=#DC2626;fontStyle=1;fontColor=#991B1B;startSize=28;" vertex="1" parent="1">
+          <mxGeometry x="162" y="892" width="1330" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-1" value="&lt;b&gt;Regra 1:&lt;/b&gt; core/ nunca importa adapters/ nem disciplinas." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FCA5A5;fontColor=#7F1D1D;fontSize=11;" vertex="1" parent="grp-guardrails">
+          <mxGeometry x="20" y="42" width="295" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-2" value="&lt;b&gt;Regra 2:&lt;/b&gt; **/domain/ nunca importa application/ nem adapters/." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FCA5A5;fontColor=#7F1D1D;fontSize=11;" vertex="1" parent="grp-guardrails">
+          <mxGeometry x="345" y="42" width="295" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-3" value="&lt;b&gt;Regra 3:&lt;/b&gt; **/application/ depende de domain/ e core/, mas nunca importa adapters/." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FCA5A5;fontColor=#7F1D1D;fontSize=11;" vertex="1" parent="grp-guardrails">
+          <mxGeometry x="670" y="42" width="310" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-4" value="&lt;b&gt;Regra 4:&lt;/b&gt; Disciplinas não duplicam pastas adapters/ ou ports/ locais." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FCA5A5;fontColor=#7F1D1D;fontSize=11;" vertex="1" parent="grp-guardrails">
+          <mxGeometry x="1010" y="42" width="300" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Legenda lateral -->
+        <mxCell id="grp-legend" value="Legenda de Conexões" style="swimlane;whiteSpace=wrap;html=1;rounded=1;fillColor=#FFFFFF;strokeColor=#9CA3AF;fontStyle=1;fontColor=#374151;startSize=26;" vertex="1" parent="1">
+          <mxGeometry x="162" y="547" width="210" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-1" value="Seta contínua: dependência / chamada direta" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#1F2937;" vertex="1" parent="grp-legend">
+          <mxGeometry x="12" y="38" width="186" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-2" value="Seta tracejada roxa: implementação estrutural de Protocol (DIP)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#5B21B6;" vertex="1" parent="grp-legend">
+          <mxGeometry x="12" y="82" width="186" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-3" value="Borda tracejada cinza: módulos planejados" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#6B7280;" vertex="1" parent="grp-legend">
+          <mxGeometry x="12" y="128" width="186" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- Conexoes -->
+        <mxCell id="e-cli-main" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="actor-cli" target="mod-main">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-main-cli" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="mod-main" target="mod-cli">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-cli-facade" value="orquestra" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=1.5;fontSize=10;fontColor=#1E3A8A;endArrow=block;endFill=1;" edge="1" parent="1" source="mod-cli" target="mod-facade">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-cli-console" value="injeta" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=1.5;fontSize=10;fontColor=#1E3A8A;endArrow=block;endFill=1;" edge="1" parent="1" source="mod-cli" target="mod-console">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-lib-facade" value="importa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=1.5;fontSize=10;fontColor=#065F46;endArrow=block;endFill=1;" edge="1" parent="1" source="actor-lib" target="mod-facade">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="397" y="439" />
+              <mxPoint x="397" y="452" />
+              <mxPoint x="717" y="452" />
+              <mxPoint x="717" y="297" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-console-port" value="implementa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#7C3AED;strokeWidth=1.5;fontSize=10;fontColor=#5B21B6;endArrow=block;endFill=0;" edge="1" parent="1" source="mod-console" target="mod-port">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-uc-port" value="notifica" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=1.5;fontSize=10;fontColor=#92400E;endArrow=block;endFill=1;" edge="1" parent="1" source="mod-usecase" target="mod-port">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="727" y="417" />
+              <mxPoint x="727" y="723" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-uc-result" value="retorna" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=1.5;fontSize=10;fontColor=#92400E;endArrow=block;endFill=1;" edge="1" parent="1" source="mod-usecase" target="mod-result">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="737" y="432" />
+              <mxPoint x="737" y="809" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-uc-frac" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="mod-usecase" target="mod-fraction">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-uc-ops" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#059669;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="mod-usecase" target="mod-ops">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-ops-frac" value="opera" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.5;fontSize=10;fontColor=#064E3B;endArrow=block;endFill=1;" edge="1" parent="1" source="mod-ops" target="mod-fraction">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-frac-intmath" value="gcd()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.5;fontSize=10;fontColor=#064E3B;endArrow=block;endFill=1;" edge="1" parent="1" source="mod-fraction" target="mod-intmath">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-ops-intmath" value="lcm()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#047857;strokeWidth=1.5;fontSize=10;fontColor=#064E3B;endArrow=block;endFill=1;" edge="1" parent="1" source="mod-ops" target="mod-intmath">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
